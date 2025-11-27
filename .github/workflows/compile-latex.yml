@@ -1,39 +1,61 @@
-name: Compile LaTeX
+name: LaTeX Blog Template CI
 
 on: [push, pull_request]
 
 jobs:
-  build:
+  test-template:
+    name: Test Template Compilation
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         
-      - name: Compile LaTeX document
+      - name: Test template compilation
         uses: xu-cheng/texlive-action@v3
         with:
           run: |
-            # Install make using Alpine package manager
-            apk update
+            # Install make
             apk add make
             
-            # Clean and compile
+            # Run CI test using test document
+            make ci
+            
+      - name: Upload test artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: template-test
+          path: test_blog.pdf
+          retention-days: 1
+
+  full-build:
+    name: Full Build
+    runs-on: ubuntu-latest
+    needs: test-template  # Only run if template test passes
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        
+      - name: Build full document
+        uses: xu-cheng/texlive-action@v3
+        with:
+          run: |
+            # Install make
+            apk add make
+            
+            # Build complete document
             make distclean
             make
             
-            # Verify compilation was successful
-            if [ ! -f "blog.pdf" ]; then
-              echo "❌ PDF compilation failed"
-              exit 1
-            else
-              echo "✅ PDF successfully created in container"
-              ls -lh blog.pdf
-              echo "For local testing with act, the PDF remains in the container."
-              echo "On real GitHub Actions, it would be available as an artifact."
-            fi
-            
-      - name: Upload PDF artifact
+      - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: compiled-blog
+          name: full-document
           path: blog.pdf
+
+  success:
+    name: ✅ All Checks Passed
+    runs-on: ubuntu-latest
+    needs: [test-template, full-build]
+    steps:
+      - name: Success
+        run: echo "🎉 LaTeX template and document compiled successfully!"

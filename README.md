@@ -155,6 +155,10 @@ The `Makefile` provides several useful targets:
 ```bash
 make           # Full compilation with references
 make fast      # Single-pass quick compilation
+make ci        # CI-optimized test compilation
+make test      # Quick test compilation
+make test-all  # Comprehensive test of all documents
+make watch     # Watch for changes and auto-compile
 make clean     # Remove auxiliary files
 make distclean # Remove all generated files
 make help      # Show available commands
