@@ -1,0 +1,293 @@
+\documentclass[11pt]{article}
+\usepackage{styles/personal_blog}
+\usepackage{graphicx}
+
+\title{Comprehensive Test of Personal Blog Template}
+\author{Your Name}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This document tests all features of the personal blog template including mathematics, code listings, custom environments, typography, and more. It serves as both a demonstration and a validation of the template's capabilities for technical writing.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+This section tests basic typography and document structure. The template uses \textbf{bold text}, \textit{italic text}, and \texttt{monospaced text} with proper color schemes. We can also include \code{inline code} with the custom \texttt{\textbackslash code} command.
+
+\begin{insight}
+This is an insight box highlighting key information. It uses a blue color scheme and proper spacing to draw attention to important concepts in your blog posts.
+\end{insight}
+
+\section{Mathematics and Physics}
+\subsection{Basic Mathematics}
+Here we test basic mathematical typesetting:
+
+Inline math: \( E = mc^2 \) and display math:
+\[
+\int_{-\infty}^{\infty} e^{-x^2} \, dx = \sqrt{\pi}
+\]
+
+Matrix typesetting:
+\[
+\begin{pmatrix}
+a & b & c \\
+d & e & f \\
+g & h & i
+\end{pmatrix}
+\begin{pmatrix}
+x \\ y \\ z
+\end{pmatrix}
+=
+\begin{pmatrix}
+u \\ v \\ w
+\end{pmatrix}
+\]
+
+\subsection{Physics Package Features}
+Testing the physics package commands:
+
+\begin{itemize}
+\item Gradient: \( \grad f(x,y,z) \)
+\item Divergence: \( \divergence \vec{E} = \frac{\rho}{\epsilon_0} \)
+\item Curl: \( \curl \vec{B} = \mu_0 \vec{J} + \mu_0\epsilon_0 \pdv{\vec{E}}{t} \)
+\item Partial derivatives: \( \pdv{f}{x} \), \( \pdv[2]{f}{x} \)
+\item Bra-ket notation: \( \braket{\psi}{\phi} \), \( \matrixel{\psi}{H}{\phi} \)
+\end{itemize}
+
+\subsection{Custom Math Commands}
+Testing our custom non-conflicting commands:
+
+\begin{itemize}
+\item Expectation value: \( \expectation{X} \)
+\item Variance: \( \variance{X} \)
+\item Vector spaces: \( \reals \), \( \complex \)
+\end{itemize}
+
+\section{Code Listings}
+\subsection{Python Code}
+\begin{lstlisting}[language=Python, caption={Python example with NumPy and Matplotlib}]
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.fft import fft, fftfreq
+
+def compute_power_spectrum(signal, sample_rate):
+    """Compute the power spectrum of a signal."""
+    n = len(signal)
+    yf = fft(signal)
+    xf = fftfreq(n, 1 / sample_rate)
+    
+    # Compute power spectrum (positive frequencies only)
+    positive_freq = xf[:n//2]
+    power_spectrum = 2.0/n * np.abs(yf[:n//2])
+    
+    return positive_freq, power_spectrum
+
+# Example usage
+t = np.linspace(0, 1, 1000)
+signal = np.sin(2 * np.pi * 5 * t) + 0.5 * np.sin(2 * np.pi * 20 * t)
+freq, power = compute_power_spectrum(signal, 1000)
+
+plt.plot(freq, power)
+plt.xlabel('Frequency (Hz)')
+plt.ylabel('Power')
+plt.title('Power Spectrum')
+plt.show()
+\end{lstlisting}
+
+\subsection{C++ Code}
+\begin{lstlisting}[language=C++, caption={C++ example with modern features}]
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <numeric>
+
+template<typename T>
+class Statistics {
+private:
+    std::vector<T> data;
+    
+public:
+    void add_data(const T& value) {
+        data.push_back(value);
+    }
+    
+    double mean() const {
+        if (data.empty()) return 0.0;
+        return std::accumulate(data.begin(), data.end(), 0.0) / data.size();
+    }
+    
+    double standard_deviation() const {
+        if (data.size() < 2) return 0.0;
+        double m = mean();
+        double variance = std::accumulate(data.begin(), data.end(), 0.0,
+            [m](double acc, const T& val) {
+                return acc + (val - m) * (val - m);
+            }) / (data.size() - 1);
+        return std::sqrt(variance);
+    }
+};
+
+int main() {
+    Statistics<double> stats;
+    stats.add_data(1.5);
+    stats.add_data(2.3);
+    stats.add_data(3.1);
+    
+    std::cout << "Mean: " << stats.mean() << std::endl;
+    std::cout << "Std Dev: " << stats.standard_deviation() << std::endl;
+    return 0;
+}
+\end{lstlisting}
+
+\section{Custom Environments}
+\subsection{Theorem Environments}
+\begin{definition}[Fourier Transform]
+The Fourier transform of a function \( f(t) \) is defined as:
+\[
+\mathcal{F}\{f(t)\} = F(\omega) = \int_{-\infty}^{\infty} f(t) e^{-i\omega t}  dt
+\]
+\end{definition}
+
+\begin{theorem}[Parseval's Theorem]
+For a function \( f(t) \) and its Fourier transform \( F(\omega) \), the following holds:
+\[
+\int_{-\infty}^{\infty} |f(t)|^2  dt = \frac{1}{2\pi} \int_{-\infty}^{\infty} |F(\omega)|^2  d\omega
+\]
+\end{theorem}
+
+\begin{proof}
+The proof follows from the properties of the Fourier transform and the convolution theorem.
+\end{proof}
+
+\begin{example}
+Consider the Gaussian function \( f(t) = e^{-t^2} \). Its Fourier transform is also a Gaussian: \( F(\omega) = \sqrt{\pi} e^{-\omega^2/4} \).
+\end{example}
+
+\subsection{Warning Box}
+\begin{warningbox}
+This is a warning box for important cautions or limitations. Use this to highlight potential pitfalls or important considerations in your analysis.
+\end{warningbox}
+
+\subsection{Code Box}
+\begin{codebox}
+This is a simple code box for short code snippets or command-line examples. It provides a clean, framed environment for code-related content.
+\end{codebox}
+
+\section{Units and Measurements}
+Testing SI units package:
+
+\begin{itemize}
+\item Speed of light: \SI{3e8}{\meter\per\second}
+\item Planck's constant: \SI{6.626e-34}{\joule\second}
+\item Electron mass: \SI{9.109e-31}{\kilogram}
+\item Atmospheric pressure: \SI{1.01325e5}{\pascal}
+\item Temperature: \SI{273.15}{\kelvin} (\SI{0}{\celsius})
+\end{itemize}
+
+\section{Advanced Typography}
+\subsection{Lists and Enumeration}
+Testing custom list styles:
+
+\begin{itemize}
+\item First item in an unordered list
+\item Second item with some \textbf{bold text}
+\item Third item with \code{inline code}
+\end{itemize}
+
+\begin{enumerate}
+\item First numbered item
+\item Second numbered item
+\item Third numbered item with a mathematical expression \( x^2 + y^2 = z^2 \)
+\end{enumerate}
+
+\subsection{Cross-references}
+We can reference sections like Section~\ref{sec:conclusion} and equations like Equation~\ref{eq:schrodinger}. Figures and tables can also be referenced when labels are added.
+
+\section{Tables}
+Testing booktabs package for professional tables:
+
+\begin{table}[h!]
+\centering
+\caption{Physical Constants}
+\label{tab:constants}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Constant} & \textbf{Symbol} & \textbf{Value} & \textbf{Units} \\
+\midrule
+Speed of light & \( c \) & \num{3.00e8} & \si{\meter\per\second} \\
+Planck's constant & \( h \) & \num{6.63e-34} & \si{\joule\second} \\
+Electron charge & \( e \) & \num{1.60e-19} & \si{\coulomb} \\
+Gravitational constant & \( G \) & \num{6.67e-11} & \si{\newton\meter\squared\per\kilogram\squared} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Physics Examples}
+\subsection{Quantum Mechanics}
+The time-independent Schrödinger equation:
+\begin{equation}
+\hat{H}\psi = E\psi
+\label{eq:schrodinger}
+\end{equation}
+
+For a particle in a potential \( V(x) \):
+\[
+-\frac{\hbar^2}{2m} \frac{d^2\psi}{dx^2} + V(x)\psi = E\psi
+\]
+
+\subsection{Electromagnetism}
+Maxwell's equations in differential form:
+\begin{align*}
+\divergence \vec{E} &= \frac{\rho}{\epsilon_0} \\
+\divergence \vec{B} &= 0 \\
+\curl \vec{E} &= -\pdv{\vec{B}}{t} \\
+\curl \vec{B} &= \mu_0 \vec{J} + \mu_0\epsilon_0 \pdv{\vec{E}}{t}
+\end{align*}
+
+\subsection{Statistical Mechanics}
+The partition function for a canonical ensemble:
+\[
+Z = \sum_i e^{-\beta E_i}
+\]
+where \( \beta = \frac{1}{k_B T} \).
+
+\section{Long Form Content}
+\subsection{Lorem Ipsum Test}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+
+\subsection{Mathematical Depth}
+Consider the path integral formulation of quantum mechanics:
+\[
+K(x_f, t_f; x_i, t_i) = \int \mathcal{D}[x(t)]  \exp\left[\frac{i}{\hbar} \int_{t_i}^{t_f} L(x, \dot{x}, t)  dt\right]
+\]
+
+This demonstrates the template's ability to handle complex mathematical expressions with proper spacing and alignment.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+This comprehensive test demonstrates that the personal blog template successfully handles:
+
+\begin{itemize}
+\item Advanced mathematics and physics notation
+\item Code listings in multiple programming languages
+\item Custom environments for theorems, insights, and warnings
+\item Professional typography and layout
+\item Cross-referencing and table formatting
+\item SI units and physical constants
+\end{itemize}
+
+The template is now ready for creating professional technical blog posts with excellent readability and proper typesetting for mathematical and scientific content.
+
+\begin{insight}
+The template successfully separates content from styling, allowing you to focus on writing while maintaining consistent, professional formatting across all your blog posts.
+\end{insight}
+
+\end{document}

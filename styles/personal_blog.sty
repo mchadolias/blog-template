@@ -1,0 +1,196 @@
+% personal_blog.sty - Modern LaTeX style for technical blogging
+% Optimized for physics, data science, and programming content
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{personal_blog}[2024/11/27 Personal Technical Blog Style]
+
+% =============================================================================
+% ESSENTIAL PACKAGES
+% =============================================================================
+\RequirePackage{geometry}
+\RequirePackage{microtype}
+\RequirePackage{xcolor}
+\RequirePackage{amsmath, amssymb, amsthm}
+\RequirePackage{physics}
+\RequirePackage{siunitx}
+\RequirePackage{listings}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+\RequirePackage{hyperref}
+\RequirePackage{booktabs}
+\RequirePackage{graphicx}
+\RequirePackage{fancyhdr}
+\RequirePackage{setspace}
+\RequirePackage{enumitem}
+
+% =============================================================================
+% FONT CONFIGURATION (pdfLaTeX compatible)
+% =============================================================================
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{helvet}
+\usepackage[scale=0.85]{sourcecodepro}
+
+% =============================================================================
+% COLOR SCHEME
+% =============================================================================
+\definecolor{primary}{HTML}{2E3440}     % Dark blue-gray
+\definecolor{accent}{HTML}{5E81AC}      % Soft blue
+\definecolor{highlight}{HTML}{88C0D0}   % Light blue
+\definecolor{success}{HTML}{A3BE8C}     % Green
+\definecolor{warning}{HTML}{EBCB8B}     % Yellow
+\definecolor{error}{HTML}{BF616A}       % Red
+\definecolor{codebg}{HTML}{F8F9FA}      % Light gray background
+\definecolor{codeframe}{HTML}{E9ECEF}   % Code frame color
+
+% =============================================================================
+% PAGE LAYOUT
+% =============================================================================
+\geometry{a4paper, margin=1.2in, top=1in, bottom=1.2in}
+\setstretch{1.15}
+\setlength{\parskip}{0.8em}
+\setlength{\parindent}{0pt}
+
+% =============================================================================
+% CODE LISTINGS CONFIGURATION
+% =============================================================================
+\lstset{
+    backgroundcolor=\color{codebg},
+    frame=single,
+    framesep=6pt,
+    rulecolor=\color{codeframe},
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{accent},
+    commentstyle=\color{success},
+    stringstyle=\color{error},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    numbersep=8pt,
+    showstringspaces=false,
+    breaklines=true,
+    breakatwhitespace=true,
+    tabsize=4,
+    captionpos=b
+}
+
+% Simple code commands
+\newcommand{\pythoncode}[1]{\lstinputlisting[language=Python]{#1}}
+\newcommand{\cppcode}[1]{\lstinputlisting[language=C++]{#1}}
+\newcommand{\juliacode}[1]{\lstinputlisting[language=Julia]{#1}}
+
+% =============================================================================
+% CUSTOM ENVIRONMENTS
+% =============================================================================
+\newtcolorbox{insight}{
+    colback=blue!5,
+    colframe=accent,
+    boxrule=0.5pt,
+    arc=3pt,
+    left=6pt,
+    right=6pt,
+    top=6pt,
+    bottom=6pt,
+    fontupper=\small,
+    before skip=0.8em,
+    after skip=0.8em
+}
+
+\newtcolorbox{warningbox}{
+    colback=warning!5,
+    colframe=warning,
+    boxrule=0.5pt,
+    arc=3pt,
+    left=6pt,
+    right=6pt,
+    top=6pt,
+    bottom=6pt,
+    fontupper=\small,
+    before skip=0.8em,
+    after skip=0.8em
+}
+
+\newtcolorbox{codebox}{
+    colback=codebg,
+    colframe=codeframe,
+    boxrule=0.5pt,
+    arc=3pt,
+    left=6pt,
+    right=6pt,
+    top=6pt,
+    bottom=6pt
+}
+
+% Theorem environments
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+
+% =============================================================================
+% HYPERREF CONFIGURATION
+% =============================================================================
+\hypersetup{
+    colorlinks=true,
+    linkcolor=accent,
+    citecolor=accent,
+    urlcolor=accent,
+    pdftitle={\@title},
+    pdfauthor={\@author}
+}
+
+% =============================================================================
+% CUSTOM COMMANDS (NON-CONFLICTING)
+% =============================================================================
+% Nice section headers
+\newcommand{\blogsection}[1]{
+    \section*{#1}
+    \vspace{-0.5em}
+    \rule{\textwidth}{0.5pt}
+    \vspace{0.5em}
+}
+
+% Quick figure insertion
+\newcommand{\blogfigure}[4][0.8\textwidth]{
+    \begin{figure}[h!]
+        \centering
+        \includegraphics[width=#1]{#2}
+        \caption{#3}
+        \label{#4}
+    \end{figure}
+}
+
+% Nice inline code
+\newcommand{\code}[1]{\texttt{\color{accent}#1}}
+
+% Math shortcuts (non-conflicting with physics package)
+\newcommand{\vectorspace}[1]{\mathbb{#1}}
+\newcommand{\reals}{\vectorspace{R}}
+\newcommand{\complex}{\vectorspace{C}}
+\newcommand{\expectation}[1]{\mathbb{E}\left[#1\right]}
+\newcommand{\variance}[1]{\mathbb{V}\left[#1\right]}
+
+% =============================================================================
+% HEADER/FOOTER CONFIGURATION
+% =============================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\nouppercase{\leftmark}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+
+% =============================================================================
+% SI UNITS CONFIGURATION
+% =============================================================================
+\sisetup{
+    per-mode = symbol
+}
+
+% =============================================================================
+% LIST CONFIGURATION
+% =============================================================================
+\setlist{nosep, leftmargin=*}
+\setlist[itemize]{label=\textcolor{accent}{\textbullet}}
+\setlist[enumerate]{label=\textcolor{accent}{\arabic*}}
+
+\endinput
