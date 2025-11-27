@@ -37,7 +37,6 @@ clean:
 	$(RM) *.nav *.snm *.vrb
 	$(RM) *.fls *.fdb_latexmk
 	$(RM) *.synctex.gz
-	$(RM) *.pdf
 
 # Deep clean (removes PDF too)
 distclean: clean
